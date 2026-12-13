@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight Your Work on Your Resume | AI in Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#7B2FBE; --purple-light:#9B59D9; --purple-pale:#F3EDFB; --purple-mid:#C49EE8;
+  --purple-dark:#4A1880; --purple-deep:#2D0F52; --gold:#E9A23B; --gold-bg:#FDF5E6;
+  --white:#FFFFFF; --off:#FAFAF8; --off2:#F4F1F8;
+  --border:rgba(123,47,190,.13); --border-s:rgba(123,47,190,.28);
+  --txt:#1A1020; --muted:#6B5C7A; --light:#A090B0;
+  --green:#1A6645; --green-bg:#EAF7F0; --green-border:rgba(26,102,69,.22);
+  --red:#8A2020; --red-bg:#FDF0EF; --red-border:rgba(138,32,32,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--txt);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Mono',ui-monospace,monospace}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--purple-dark);line-height:1.15;letter-spacing:-.01em}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--border);background:var(--white)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.bar span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar .pill{color:var(--purple);border:1px solid var(--border-s);border-radius:999px;padding:4px 12px;background:var(--purple-pale)}
+
+/* hero */
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);max-width:16ch}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--purple)}
+.hero p.lead{margin-top:18px;max-width:62ch;font-size:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.stat{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--off)}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--purple);line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+
+section{padding:48px 0;border-bottom:1px solid var(--border)}
+.sec-num{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+section h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:10px}
+section > .wrap > p.intro{color:var(--muted);max-width:66ch;margin-bottom:26px}
+
+/* deliverables */
+.deliv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--border);border-radius:16px;padding:22px;background:var(--white);position:relative}
+.card .tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);background:var(--purple-pale);border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--muted)}
+.card ul{margin:12px 0 0 18px;font-size:14px;color:var(--txt)}
+.card li{margin-bottom:4px}
+
+/* translate table */
+.translate{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:1fr 34px 1.25fr;align-items:center;gap:10px}
+.trow > div{border-radius:12px;padding:14px 16px;font-size:14.5px}
+.trow .did{background:var(--off2);color:var(--muted)}
+.trow .say{background:var(--white);border:1px solid var(--border-s);color:var(--txt);font-weight:500}
+.trow .arrow{color:var(--gold);font-size:20px;text-align:center;padding:0}
+.thead{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--light)}
+.thead > div{padding:0 16px !important;background:none !important;border:none !important}
+
+/* builder */
+.builder{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+.controls{border:1px solid var(--border);border-radius:16px;padding:22px;background:var(--off);position:sticky;top:16px}
+.controls label{display:block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.controls label:first-child{margin-top:0}
+.controls input[type=text],.controls select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--border-s);border-radius:10px;background:var(--white);color:var(--txt)}
+.controls input:focus,.controls select:focus{outline:2px solid var(--purple-mid);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;border:1px solid var(--border-s);background:var(--white);color:var(--purple-dark);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.btn{font:inherit;font-weight:600;font-size:14.5px;border-radius:10px;padding:11px 16px;cursor:pointer;border:1px solid var(--purple);background:var(--purple);color:#fff}
+.btn.ghost{background:var(--white);color:var(--purple)}
+.btn:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.hint{font-size:13px;color:var(--muted);margin-top:12px}
+
+.paper{background:var(--white);border:1px solid var(--border-s);border-radius:6px;box-shadow:0 18px 44px -22px rgba(45,15,82,.35);padding:44px 48px;min-height:560px}
+.paper .r-name{font-family:'Fraunces',serif;font-weight:600;font-size:30px;color:var(--txt);letter-spacing:-.01em}
+.paper .r-sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.paper .r-rule{height:2px;background:var(--purple);margin:14px 0 4px}
+.paper h4{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin:22px 0 8px;font-weight:700}
+.paper .r-line{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.paper .r-title{font-weight:600;font-size:15.5px}
+.paper .r-date{font-size:13px;color:var(--muted);white-space:nowrap}
+.paper .r-org{font-size:14px;color:var(--muted);font-style:italic}
+.paper ul{margin:8px 0 0 18px;font-size:14.5px}
+.paper li{margin-bottom:5px}
+.paper .r-skills{font-size:14.5px}
+.paper .ghostline{height:9px;border-radius:5px;background:var(--off2);margin:8px 0}
+.paper .ghostline.s{width:58%}
+.paper .yours{outline:2px dashed transparent;outline-offset:10px;border-radius:4px;transition:outline-color .3s}
+.paper.flash .yours{outline-color:var(--gold)}
+
+/* copy blocks */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.copy{border:1px solid var(--border);border-radius:14px;background:var(--off);padding:18px 18px 16px}
+.copy .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.copy .top strong{font-family:'Fraunces',serif;font-size:18px;color:var(--purple-dark);font-weight:600}
+.copy pre{white-space:pre-wrap;font-family:'DM Sans',sans-serif;font-size:14.5px;color:var(--txt);background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px}
+.copy .where{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* do / don't */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dd > div{border-radius:14px;padding:20px 22px}
+.do{background:var(--green-bg);border:1px solid var(--green-border)}
+.dont{background:var(--red-bg);border:1px solid var(--red-border)}
+.dd h3{font-size:19px;margin-bottom:10px}
+.do h3{color:var(--green)} .dont h3{color:var(--red)}
+.dd ul{margin-left:18px;font-size:14.5px}
+.dd li{margin-bottom:6px}
+
+/* STAR */
+.star{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.star div{border:1px solid var(--border);border-radius:14px;padding:18px}
+.star b{font-family:'Fraunces',serif;font-size:34px;color:var(--gold);display:block;line-height:1}
+.star strong{display:block;color:var(--purple-dark);margin:6px 0 4px}
+.star p{font-size:14px;color:var(--muted)}
+
+/* checklist */
+.check{list-style:none;display:grid;gap:8px;max-width:720px}
+.check label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;background:var(--white)}
+.check input{accent-color:var(--purple);width:18px;height:18px;margin-top:3px;flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.done{margin-top:18px;padding:16px 20px;border-radius:14px;background:var(--gold-bg);border:1px solid rgba(233,162,59,.45);color:#7A4F00;font-weight:500;display:none;max-width:720px}
+.done.show{display:block}
+
+footer{padding:36px 0 56px;text-align:center}
+footer p{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:22px;color:var(--purple)}
+footer small{display:block;margin-top:8px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--light)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--purple-deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .deliv,.grid2,.dd{grid-template-columns:1fr}
+  .star{grid-template-columns:1fr 1fr}
+  .builder{grid-template-columns:1fr}
+  .controls{position:static}
+  .trow{grid-template-columns:1fr}
+  .trow .arrow{display:none}
+  .thead{display:none}
+  .paper{padding:28px 24px}
+}
+@media print{
+  body *{visibility:hidden}
+  #paper, #paper *{visibility:visible}
+  #paper{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none;padding:24px}
+  .paper .ghostline{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <span>AI in Manufacturing Certification &nbsp;·&nbsp; Conclusion</span>
+  <span class="pill">Career Spotlight</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">You finished the mission. Now get credit for it.</div>
+  <h1>Spotlight your work <em>on your resume</em></h1>
+  <p class="lead" id="greet">You did real analysis in this course. You investigated a smart factory, used AI tools to study it, and made calls that AI could not make. Most applicants cannot say that. This lesson turns your capstone into resume lines you can paste in today.</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>portfolio reports you wrote</span></div>
+    <div class="stat"><b>5</b><span>factory zones investigated</span></div>
+    <div class="stat"><b>6</b><span>AI systems mapped and risk rated</span></div>
+    <div class="stat"><b>3</b><span>high-stakes decisions made</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="sec-num">01</div>
+  <h2>What you built in the capstone</h2>
+  <p class="intro">Inside the NovaForge Robotics simulation you produced three written deliverables. Find the three PDFs you downloaded. They are your proof, and they are what you will point to in an interview.</p>
+  <div class="deliv">
+    <div class="card">
+      <span class="tag">Phase A</span>
+      <h3>AI Shop Floor Investigation Report</h3>
+      <p>You walked five zones and documented how AI and people share the work.</p>
+      <ul><li>AI vs. Human Responsibility Map</li><li>Safety risk notes</li><li>Workflow observations</li><li>Initial recommendations</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag">Phase B</span>
+      <h3>AI Operations Analysis Report</h3>
+      <p>You used ChatGPT or Microsoft Copilot to analyze your findings, then checked what the AI missed.</p>
+      <ul><li>Workflow analysis</li><li>Safety analysis</li><li>AI limitations observed</li><li>Operational recommendations</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag">Phase C</span>
+      <h3>Operations Decision Brief</h3>
+      <p>You reviewed three AI recommendations and chose to approve, modify, or reject each one.</p>
+      <ul><li>Overnight staffing cut</li><li>Assembly line speed increase</li><li>AI-cleared sensor batch</li><li>Safety reasoning for every call</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-num">02</div>
+  <h2>Say it the way employers read it</h2>
+  <p class="intro">Hiring managers skim. Lead with an action verb, name the tool or method, and end with the result. Here is how your course work translates.</p>
+  <div class="translate">
+    <div class="trow thead"><div>What you did in the course</div><div></div><div>How it reads on a resume</div></div>
+    <div class="trow"><div class="did">Filled in the AI Observation Log for the factory zones</div><div class="arrow">&rarr;</div><div class="say">Mapped AI and human responsibilities across five production zones and six AI systems</div></div>
+    <div class="trow"><div class="did">Wrote safety concerns for each system</div><div class="arrow">&rarr;</div><div class="say">Identified and risk rated safety hazards in AI-assisted workflows</div></div>
+    <div class="trow"><div class="did">Pasted my notes into ChatGPT or Copilot and reflected on the answer</div><div class="arrow">&rarr;</div><div class="say">Used generative AI to analyze workflows, then verified output and documented its gaps</div></div>
+    <div class="trow"><div class="did">Picked approve, modify, or reject in three scenarios</div><div class="arrow">&rarr;</div><div class="say">Evaluated AI recommendations on staffing, line speed, and quality with written safety justification</div></div>
+    <div class="trow"><div class="did">Downloaded three PDFs</div><div class="arrow">&rarr;</div><div class="say">Authored three operations reports for leadership review</div></div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <div class="sec-num">03</div>
+  <h2>Build your resume section</h2>
+  <p class="intro">Pick the kind of job you are going for. The bullets change to match what that employer cares about. Copy the text into your resume, or save the preview as a PDF.</p>
+  <div class="builder">
+    <div class="controls">
+      <label for="name">Your name</label>
+      <input type="text" id="name" placeholder="First Last" autocomplete="name">
+      <label for="date">Completion date</label>
+      <input type="text" id="date">
+      <label>I am applying for</label>
+      <div class="chips" id="roles"></div>
+      <label for="tool">AI tool I used in Phase B</label>
+      <select id="tool">
+        <option value="ChatGPT">ChatGPT</option>
+        <option value="Microsoft Copilot">Microsoft Copilot</option>
+        <option value="ChatGPT and Microsoft Copilot">Both</option>
+      </select>
+      <label>Length</label>
+      <div class="chips" id="len">
+        <button class="chip" type="button" data-n="3" aria-pressed="false">3 bullets</button>
+        <button class="chip" type="button" data-n="4" aria-pressed="true">4 bullets</button>
+        <button class="chip" type="button" data-n="5" aria-pressed="false">5 bullets</button>
+      </div>
+      <div class="btns">
+        <button class="btn" type="button" id="copyAll">Copy text</button>
+        <button class="btn ghost" type="button" id="print">Save as PDF</button>
+      </div>
+      <p class="hint">Tip: a one page resume has room for 3 bullets. Use 5 only if you have little work history yet.</p>
+    </div>
+
+    <div class="paper" id="paper" aria-live="polite">
+      <div class="r-name" id="pName">Your Name</div>
+      <div class="r-sub">City, State &nbsp;·&nbsp; phone &nbsp;·&nbsp; email</div>
+      <div class="r-rule"></div>
+      <div class="yours">
+        <h4>Certifications</h4>
+        <div class="r-line"><span class="r-title">AI in Manufacturing Certification</span><span class="r-date" id="pDate1"></span></div>
+        <div class="r-org">AI Essentials</div>
+
+        <h4>Projects</h4>
+        <div class="r-line"><span class="r-title">Smart Factory AI Operations Capstone (Simulation)</span><span class="r-date" id="pDate2"></span></div>
+        <div class="r-org">AI in Manufacturing Certification, AI Essentials</div>
+        <ul id="pBullets"></ul>
+
+        <h4>Skills</h4>
+        <div class="r-skills" id="pSkills"></div>
+      </div>
+      <h4 style="color:var(--light)">Experience</h4>
+      <div class="ghostline"></div><div class="ghostline s"></div><div class="ghostline"></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-num">04</div>
+  <h2>Take it beyond the resume</h2>
+  <p class="intro">Recruiters search LinkedIn and job applications by keyword. Put the same story in each place.</p>
+  <div class="grid2">
+    <div class="copy">
+      <div class="top"><strong>LinkedIn certification</strong><button class="btn ghost sm" data-copy="li1" type="button">Copy</button></div>
+      <pre id="li1">Name: AI in Manufacturing Certification
+Issuing organization: AI Essentials
+Skills: Artificial Intelligence (AI), Manufacturing Operations, Workplace Safety, Quality Control, Predictive Maintenance</pre>
+      <p class="where">Profile &rarr; Add section &rarr; Licenses and certifications</p>
+    </div>
+    <div class="copy">
+      <div class="top"><strong>LinkedIn About line</strong><button class="btn ghost sm" data-copy="li2" type="button">Copy</button></div>
+      <pre id="li2">Certified in AI in Manufacturing. I know how AI is used on the shop floor for quality inspection, predictive maintenance, scheduling, and safety monitoring, and I know when a person needs to step in and make the call.</pre>
+      <p class="where">Profile &rarr; About. Add it as your first or second sentence.</p>
+    </div>
+    <div class="copy">
+      <div class="top"><strong>Share your win</strong><button class="btn ghost sm" data-copy="li3" type="button">Copy</button></div>
+      <pre id="li3">I just earned my AI in Manufacturing Certification from AI Essentials.
+
+For my capstone I investigated a simulated smart factory, used AI tools to analyze workflows and safety risks, and made three operations decisions where the AI recommendation was not the full picture.
+
+My biggest takeaway: AI supports operations. Humans lead operations.
+
+#AIinManufacturing #SkilledTrades #AILiteracy</pre>
+      <p class="where">Post on LinkedIn. Attach your certificate image.</p>
+    </div>
+    <div class="copy">
+      <div class="top"><strong>Job application summary</strong><button class="btn ghost sm" data-copy="li4" type="button">Copy</button></div>
+      <pre id="li4">I completed the AI in Manufacturing Certification, which included a three phase smart factory capstone. I mapped where AI and people share responsibility, analyzed safety risks with AI tools, and wrote an operations decision brief recommending when to approve, modify, or reject AI recommendations.</pre>
+      <p class="where">Use for "Tell us about yourself" or "Additional information" boxes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-num">05</div>
+  <h2>Be ready to talk about it</h2>
+  <p class="intro">If it is on your resume, expect the question "Tell me about a time you had to make a tough call." Open your Operations Decision Brief, pick the scenario you feel strongest about, and practice it in four parts.</p>
+  <div class="star">
+    <div><b>S</b><strong>Situation</strong><p>"In my certification capstone, an AI system cleared an 80 unit sensor batch, but the inspector's readings were just out of tolerance."</p></div>
+    <div><b>T</b><strong>Task</strong><p>"I had to decide whether to ship, investigate, or hold, with a hospital partner waiting and a deadline six hours away."</p></div>
+    <div><b>A</b><strong>Action</strong><p>Say what you chose and why. Use your own words from your brief. Mention what the AI missed.</p></div>
+    <div><b>R</b><strong>Result</strong><p>"I learned to treat AI output as a recommendation, check it, and put safety ahead of speed."</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-num">06</div>
+  <h2>Keep it honest</h2>
+  <p class="intro">Your work was done in a simulation. That is a strength when you describe it accurately, and a problem if you do not.</p>
+  <div class="dd">
+    <div class="do"><h3>Do</h3><ul>
+      <li>List it under Certifications and Projects.</li>
+      <li>Call it a capstone or simulation.</li>
+      <li>Name the real AI tool you used.</li>
+      <li>Bring your three reports to interviews, printed or on your phone.</li>
+      <li>Change the bullets so they sound like you.</li>
+    </ul></div>
+    <div class="dont"><h3>Do not</h3><ul>
+      <li>List NovaForge Robotics as an employer. It is a fictional company.</li>
+      <li>Put it under Work Experience.</li>
+      <li>Claim you ran or programmed factory AI systems.</li>
+      <li>Add numbers or results that are not in your reports.</li>
+      <li>Paste in a bullet you could not explain out loud.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section style="border-bottom:none"><div class="wrap">
+  <div class="sec-num">07</div>
+  <h2>Before you close this lesson</h2>
+  <p class="intro">Five small steps. Do them now while the work is fresh.</p>
+  <ul class="check" id="check">
+    <li><label><input type="checkbox"><span>I saved my three capstone PDFs in one folder I can find again.</span></label></li>
+    <li><label><input type="checkbox"><span>I added the certification to my resume.</span></label></li>
+    <li><label><input type="checkbox"><span>I added the capstone project with bullets that fit the job I want.</span></label></li>
+    <li><label><input type="checkbox"><span>I added the certification to LinkedIn or my job site profile.</span></label></li>
+    <li><label><input type="checkbox"><span>I practiced one capstone decision story out loud.</span></label></li>
+  </ul>
+  <div class="done" id="done">Nice work. Your resume now shows something most applicants cannot: you can work with AI and you know when not to trust it.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>AI supports operations. Humans lead operations.</p>
+  <small>AI Essentials &nbsp;·&nbsp; AI in Manufacturing Certification</small>
+</div></footer>
+
+<div class="toast" id="toast" role="status">Copied</div>
+
+<script>
+(function(){
+  var CERT = 'AI in Manufacturing Certification';
+  var ISSUER = 'AI Essentials';
+  var PROJECT = 'Smart Factory AI Operations Capstone (Simulation)';
+
+  // b: bullets in priority order. {tool} is replaced with the AI tool chosen.
+  var ROLES = {
+    general: { label:'Any role', skills:'AI literacy, generative AI ({tool}), workflow analysis, safety risk assessment, human oversight of AI, technical report writing',
+      b:[
+        'Completed a three phase smart factory capstone simulation, investigating how AI and people share work across five production zones',
+        'Evaluated three AI recommendations on staffing, line speed, and product quality, and chose to approve, modify, or reject each with written safety justification',
+        'Used {tool} to analyze manufacturing workflows and safety risks, then verified the output and documented what the AI missed',
+        'Mapped AI and human responsibilities for six AI systems, including predictive maintenance, AI inspection, and safety monitoring, and rated each for risk',
+        'Authored three operations reports for leadership review: a shop floor investigation, an AI operations analysis, and an operations decision brief'
+      ]},
+    production: { label:'Production / Assembly', skills:'AI-assisted production monitoring, line speed and quality tradeoffs, safety risk assessment, generative AI ({tool}), shift reporting',
+      b:[
+        'Investigated an AI-monitored robotic assembly line in a smart factory capstone simulation, documenting where operators must supervise and respond to AI alerts',
+        'Reviewed an AI recommendation to raise line speed 18% against defect, safety, and inspection data, and wrote a decision with safeguards',
+        'Assessed an AI shutdown alert on a robotic arm against production targets and recommended a safety-first response',
+        'Used {tool} to analyze production workflows, then verified the output and documented what the AI missed',
+        'Authored three operations reports for leadership review, including an operations decision brief'
+      ]},
+    quality: { label:'Quality / Inspection', skills:'AI vision inspection concepts, defect review, calibration awareness, hold and release decisions, generative AI ({tool}), quality documentation',
+      b:[
+        'Evaluated an AI vision inspection workflow in a smart factory capstone simulation, defining when a technician must review AI pass and fail results',
+        'Made a ship, investigate, or hold decision on an 80 unit batch the AI had cleared, after weighing out of tolerance readings and an overdue camera calibration',
+        'Documented a case where manual spot checks caught a wiring defect the AI inspection missed, and recommended added human review',
+        'Used {tool} to analyze quality and safety workflows, then verified the output and documented its limits',
+        'Authored three operations reports for leadership review, including an operations decision brief'
+      ]},
+    maintenance: { label:'Maintenance', skills:'Predictive maintenance concepts, sensor alert response, safety risk assessment, staffing and response time analysis, generative AI ({tool})',
+      b:[
+        'Studied a predictive maintenance AI system in a smart factory capstone simulation, mapping what the AI flags and what the technician must decide',
+        'Reviewed an AI recommendation to cut overnight maintenance staffing against incident, response time, and regulatory data, and wrote a decision with safety justification',
+        'Assessed an AI shutdown alert on a robotic arm and recommended a response that put equipment and worker safety ahead of output',
+        'Used {tool} to analyze maintenance and safety workflows, then verified the output and documented what the AI missed',
+        'Authored three operations reports for leadership review, including an operations decision brief'
+      ]},
+    safety: { label:'Safety', skills:'Hazard identification, AI safety monitoring concepts, compliance awareness, risk rating, incident escalation, generative AI ({tool})',
+      b:[
+        'Identified and risk rated safety hazards across five zones of a smart factory in a capstone simulation, including AI safety monitoring and robotic assembly',
+        'Rejected or modified AI recommendations that conflicted with minimum staffing rules and worker safety, with written reasoning for leadership',
+        'Used {tool} to build risk reduction steps, then assigned each step to AI or a person and documented what the AI did not account for',
+        'Analyzed how false alarms and missed hazards affect AI safety systems and where human oversight is required',
+        'Authored three operations reports for leadership review, including an operations decision brief'
+      ]},
+    warehouse: { label:'Warehouse / Logistics', skills:'Automated inventory tracking concepts, exception handling, shipment hold and release decisions, workflow analysis, generative AI ({tool})',
+      b:[
+        'Investigated automated inventory tracking and shipping workflows in a smart factory capstone simulation, documenting where coordinators handle exceptions',
+        'Made a ship, investigate, or hold decision on a time sensitive customer order after the AI inspection result was called into question',
+        'Mapped AI and human responsibilities across five production zones and six AI systems, and rated each for risk',
+        'Used {tool} to analyze workflows and safety risks, then verified the output and documented what the AI missed',
+        'Authored three operations reports for leadership review, including an operations decision brief'
+      ]},
+    lead: { label:'Team lead / Supervisor', skills:'Operational decision making, AI recommendation review, safety-first leadership, tradeoff communication, generative AI ({tool}), report writing',
+      b:[
+        'Acted as operations decision maker in a smart factory capstone simulation, reviewing AI recommendations on staffing, line speed, and product quality',
+        'Chose to approve, modify, or reject each recommendation and explained the cost, safety, and quality tradeoffs in a written decision brief',
+        'Identified human factors the AI missed, including fatigue, emergency response time, and minimum staffing rules',
+        'Used {tool} to analyze workflows and safety risks, then verified the output before making recommendations to leadership',
+        'Defined which factory tasks belong to AI, to people, or to both across six AI systems'
+      ]}
+  };
+
+  var state = { role:'general', n:4 };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function monthYear(){
+    var m=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var d=new Date(); return m[d.getMonth()]+' '+d.getFullYear();
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function fill(s){ return s.replace('{tool}', $('tool').value); }
+
+  function bullets(){ return ROLES[state.role].b.slice(0,state.n).map(fill); }
+  function skills(){ return fill(ROLES[state.role].skills); }
+
+  function render(){
+    var name = $('name').value.trim() || 'Your Name';
+    var date = $('date').value.trim();
+    $('pName').textContent = name;
+    $('pDate1').textContent = date; $('pDate2').textContent = date;
+    $('pBullets').innerHTML = bullets().map(function(b){return '<li>'+esc(b)+'</li>';}).join('');
+    $('pSkills').textContent = skills();
+    var p=$('paper'); p.classList.add('flash'); clearTimeout(render.t); render.t=setTimeout(function(){p.classList.remove('flash');},700);
+  }
+
+  function plain(){
+    var date=$('date').value.trim();
+    return 'CERTIFICATIONS\n'+CERT+', '+ISSUER+(date?' ('+date+')':'')+'\n\n'+
+      'PROJECTS\n'+PROJECT+(date?' | '+date:'')+'\n'+CERT+', '+ISSUER+'\n'+
+      bullets().map(function(b){return '• '+b;}).join('\n')+'\n\n'+
+      'SKILLS\n'+skills();
+  }
+
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){t.classList.remove('show');},1600); }
+  function copy(text){
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      toast(ok?'Copied':'Select the text and copy it');
+    }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(function(){toast('Copied');},fallback); }
+    else fallback();
+  }
+
+  // role chips
+  var rolesEl=$('roles');
+  Object.keys(ROLES).forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=ROLES[k].label;
+    b.setAttribute('aria-pressed', k===state.role?'true':'false');
+    b.addEventListener('click',function(){
+      state.role=k;
+      Array.prototype.forEach.call(rolesEl.children,function(c){c.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); render();
+    });
+    rolesEl.appendChild(b);
+  });
+  Array.prototype.forEach.call($('len').children,function(b){
+    b.addEventListener('click',function(){
+      state.n=parseInt(b.getAttribute('data-n'),10);
+      Array.prototype.forEach.call($('len').children,function(c){c.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); render();
+    });
+  });
+  ['name','date'].forEach(function(id){ $(id).addEventListener('input',render); });
+  $('tool').addEventListener('change',render);
+  $('copyAll').addEventListener('click',function(){ copy(plain()); });
+  $('print').addEventListener('click',function(){ window.print(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){ copy($(b.getAttribute('data-copy')).textContent); });
+  });
+
+  // checklist
+  var boxes=document.querySelectorAll('#check input');
+  Array.prototype.forEach.call(boxes,function(c){
+    c.addEventListener('change',function(){
+      var all=Array.prototype.every.call(boxes,function(x){return x.checked;});
+      $('done').classList.toggle('show',all);
+    });
+  });
+
+  // optional prefill from the LMS: ...html?first_name={{first_name}}&last_name={{last_name}}
+  try{
+    var q=new URLSearchParams(location.search);
+    var fn=(q.get('first_name')||'').trim(), ln=(q.get('last_name')||'').trim();
+    if(fn.indexOf('{{')>-1) fn=''; if(ln.indexOf('{{')>-1) ln='';
+    if(fn||ln) $('name').value=(fn+' '+ln).trim();
+    if(fn) $('greet').textContent = fn+', you did real analysis in this course. '+$('greet').textContent.replace(/^You did real analysis in this course\. /,'');
+  }catch(e){}
+
+  $('date').value=monthYear();
+  render();
+})();
+</script>
+</body>
+</html>
